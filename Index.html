@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#060A08" id="metaThemeColor">
+  <title>Signature Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-base: #060A08;
+      --bg-elevated: #0B120F;
+      --bg-surface: rgba(13, 22, 18, 0.78);
+      --bg-surface-hover: rgba(19, 33, 27, 0.90);
+      --bg-subcard: rgba(16, 28, 23, 0.72);
+      --bg-input: rgba(8, 14, 11, 0.88);
+      --bg-topbar: rgba(8, 13, 11, 0.72);
+
+      --glass-border: rgba(167, 243, 208, 0.10);
+      --glass-border-light: rgba(110, 231, 183, 0.24);
+      --specular-edge: inset 0 1px 0 0 rgba(209, 250, 229, 0.14);
+
+      --emerald-deep: #064E3B;
+      --emerald-primary: #059669;
+      --emerald-bright: #10B981;
+      --emerald-glow: #34D399;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+
+      --accent-teal: #2DD4BF;
+      --accent-amber: #F59E0B;
+      --accent-rose: #F43F5E;
+
+      --text-main: #F4FBF7;
+      --text-secondary: #D1FAE5;
+      --text-muted: #94A89E;
+      --text-dim: #647A6F;
+
+      --title-gradient: linear-gradient(135deg, #FFFFFF 0%, #D1FAE5 55%, #6EE7B7 100%);
+      --title-muted-ink: #86A396;
+      --btn-primary-bg: linear-gradient(135deg, #10B981 0%, #059669 50%, #047857 100%);
+      --btn-primary-hover: linear-gradient(135deg, #34D399 0%, #10B981 50%, #059669 100%);
+      --card-wash: radial-gradient(120% 80% at 10% 0%, rgba(16, 185, 129, 0.07) 0%, transparent 55%);
+      --ambient-glow-1: rgba(5, 150, 105, 0.18);
+      --ambient-glow-2: rgba(13, 148, 136, 0.12);
+
+      --card-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.72), 0 2px 8px -2px rgba(0, 0, 0, 0.45);
+      --card-shadow-hover: 0 24px 52px -14px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(52, 211, 153, 0.18);
+      --btn-shadow: 0 4px 16px -2px rgba(5, 150, 105, 0.42), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    html[data-theme="light"], body[data-theme="light"] {
+      color-scheme: light;
+      --bg-base: #F3F7F5;
+      --bg-elevated: #FFFFFF;
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface-hover: rgba(236, 253, 245, 0.75);
+      --bg-subcard: #EDF3F0;
+      --bg-input: #FFFFFF;
+      --bg-topbar: rgba(255, 255, 255, 0.78);
+
+      --glass-border: rgba(6, 78, 59, 0.10);
+      --glass-border-light: rgba(5, 150, 105, 0.28);
+      --specular-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+
+      --emerald-primary: #047857;
+      --emerald-bright: #059669;
+      --emerald-glow: #10B981;
+      --emerald-soft: rgba(5, 150, 105, 0.10);
+
+      --text-main: #0B1913;
+      --text-secondary: #065F46;
+      --text-muted: #465B51;
+      --text-dim: #6B7F75;
+
+      --title-gradient: linear-gradient(135deg, #06281E 0%, #065F46 60%, #059669 100%);
+      --title-muted-ink: #5A7166;
+      --btn-primary-bg: linear-gradient(135deg, #059669 0%, #047857 55%, #064E3B 100%);
+      --btn-primary-hover: linear-gradient(135deg, #10B981 0%, #059669 55%, #047857 100%);
+      --card-wash: radial-gradient(120% 80% at 10% 0%, rgba(5, 150, 105, 0.05) 0%, transparent 58%);
+      --ambient-glow-1: rgba(16, 185, 129, 0.10);
+      --ambient-glow-2: rgba(13, 148, 136, 0.07);
+
+      --card-shadow: 0 14px 34px -14px rgba(6, 40, 30, 0.10), 0 2px 6px -1px rgba(6, 40, 30, 0.05);
+      --card-shadow-hover: 0 20px 42px -12px rgba(6, 78, 59, 0.15), 0 0 0 1px rgba(5, 150, 105, 0.22);
+      --btn-shadow: 0 4px 14px -2px rgba(4, 120, 87, 0.30), inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      overflow-x: clip;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      letter-spacing: -0.011em;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Ambient Cinema Backdrop */
+    .ambient-backdrop {
+      position: fixed;
+      inset: -80px 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(60% 45% at 18% 12%, var(--ambient-glow-1) 0%, transparent 65%),
+        radial-gradient(50% 40% at 85% 22%, var(--ambient-glow-2) 0%, transparent 65%);
+    }
+
+    /* Frosted Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding-top: env(safe-area-inset-top, 0px);
+      background: var(--bg-topbar);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      height: 62px;
+      padding-left: max(20px, env(safe-area-inset-left, 0px));
+      padding-right: max(20px, env(safe-area-inset-right, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--btn-primary-bg);
+      box-shadow: var(--btn-shadow);
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-surface);
+      box-shadow: var(--specular-edge);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--glass-border-light);
+      background: var(--bg-surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .btn-label-desktop {
+        display: none;
+      }
+      .pill-btn {
+        padding: 0 10px;
+      }
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-top: 28px;
+      padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+      padding-left: max(20px, env(safe-area-inset-left, 0px));
+      padding-right: max(20px, env(safe-area-inset-right, 0px));
+    }
+
+    /* Hero Header */
+    .hero {
+      margin-bottom: 24px;
+      max-width: 680px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--glass-border-light);
+      color: var(--emerald-glow);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+
+    html[data-theme="light"] .hero-eyebrow {
+      color: var(--emerald-primary);
+    }
+
+    .hero-title {
+      margin: 0 0 8px 0;
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      background: var(--title-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-title-muted {
+      -webkit-text-fill-color: var(--title-muted-ink);
+      font-weight: 600;
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    /* Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .workspace-grid.has-preview {
+        grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+      }
+      .workspace-grid:not(.has-preview) {
+        grid-template-columns: minmax(340px, 560px);
+      }
+    }
+
+    /* Specular Glass Card */
+    .glass-card {
+      position: relative;
+      border-radius: 18px;
+      background-color: var(--bg-surface);
+      background-image: var(--card-wash);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--card-shadow), var(--specular-edge);
+      padding: 22px;
+      overflow: hidden;
+      transition: box-shadow 0.35s var(--ease-spring), border-color 0.25s ease;
+    }
+
+    .glass-card.specular-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(52, 211, 153, 0.08),
+        transparent 60%
+      );
+    }
+
+    .glass-card.specular-card:hover::before {
+      opacity: 1;
+    }
+
+    @media (min-width: 1024px) {
+      .glass-card.sticky-panel {
+        position: sticky;
+        top: calc(82px + env(safe-area-inset-top, 0px));
+      }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.018em;
+      color: var(--text-main);
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Form Fields */
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-req {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald-glow);
+      border: 1px solid var(--glass-border-light);
+    }
+
+    html[data-theme="light"] .badge-req {
+      color: var(--emerald-primary);
+    }
+
+    .badge-opt {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-dim);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--text-dim);
+      pointer-events: none;
+      transition: color 0.2s ease;
+    }
+
+    .field-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px 0 38px;
+      border-radius: 11px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .field-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .field-input:focus {
+      border-color: var(--emerald-bright);
+      box-shadow: 0 0 0 3px var(--emerald-soft);
+    }
+
+    .input-wrap:focus-within .input-icon {
+      color: var(--emerald-bright);
+    }
+
+    /* Color Swatches & Wheel */
+    .color-section {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .color-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .color-hex-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      padding: 0;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.22s var(--ease-spring), box-shadow 0.2s ease;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 2px 6px rgba(0,0,0,0.28);
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .swatch-btn.active {
+      border-color: var(--text-main);
+      transform: scale(1.12);
+      box-shadow: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--emerald-bright);
+    }
+
+    .wheel-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 10px 0 5px;
+      border-radius: 999px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--glass-border);
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .wheel-label:hover {
+      border-color: var(--glass-border-light);
+      color: var(--text-main);
+    }
+
+    .wheel-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border: none;
+      border-radius: 999px;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .wheel-input::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    .wheel-input::-webkit-color-swatch {
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+    }
+
+    .guardrail-note {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .guardrail-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--emerald-bright);
+      flex-shrink: 0;
+    }
+
+    /* Primary CTA Button (Disabled by default until Name filled) */
+    .btn-primary {
+      margin-top: 20px;
+      width: 100%;
+      height: 46px;
+      border-radius: 12px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      background: var(--btn-primary-bg);
+      box-shadow: var(--btn-shadow);
+      cursor: pointer;
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.25s ease, opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--btn-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-primary .btn-icon-nudge {
+      transition: transform 0.25s var(--ease-spring);
+    }
+
+    .btn-primary:hover:not(:disabled) .btn-icon-nudge {
+      transform: translateX(2px);
+    }
+
+    .btn-primary:disabled {
+      background: var(--bg-subcard);
+      color: var(--text-dim);
+      border: 1px solid var(--glass-border);
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
+    /* Signature Preview Window (Hidden until generated) */
+    .preview-window {
+      display: none;
+      animation: windowReveal 0.42s var(--ease-spring) forwards;
+    }
+
+    .preview-window.is-visible {
+      display: block;
+    }
+
+    @keyframes windowReveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .preview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--glass-border);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+    }
+
+    /* Simulated Email Client Canvas */
+    .email-canvas {
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .email-canvas[data-inbox="light"] {
+      background-color: #FFFFFF;
+      color: #18181B;
+      border-color: rgba(6, 78, 59, 0.14);
+    }
+
+    .email-canvas[data-inbox="dark"] {
+      background-color: #141416;
+      color: #F4F4F5;
+      border-color: rgba(255, 255, 255, 0.10);
+    }
+
+    .email-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.14);
+      font-size: 11.5px;
+    }
+
+    .email-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .email-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.28);
+    }
+
+    .email-chrome-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      opacity: 0.65;
+    }
+
+    .email-body-sim {
+      padding: 20px 22px 24px;
+    }
+
+    .email-placeholder-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 20px;
+      opacity: 0.18;
+    }
+
+    .email-placeholder-line {
+      height: 7px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+
+    .sig-mount {
+      padding-top: 14px;
+      border-top: 1px dashed rgba(128, 128, 128, 0.22);
+    }
+
+    /* Dark inbox preview overrides for neutral ink (mimics Gmail/iOS Mail auto-inversion) */
+    .email-canvas[data-inbox="dark"] .sig-neutral-primary {
+      color: #F4F4F5 !important;
+    }
+    .email-canvas[data-inbox="dark"] .sig-neutral-secondary {
+      color: #A1A1AA !important;
+    }
+
+    /* Copy Action Bar */
+    .preview-actions {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .copy-btn {
+      flex: 1 1 200px;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--btn-primary-bg);
+      box-shadow: var(--btn-shadow);
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-spring), background 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--btn-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .copy-btn.copied {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    }
+
+    .hierarchy-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .hierarchy-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(16px);
+      z-index: 60;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--glass-border-light);
+      box-shadow: var(--card-shadow);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.3s var(--ease-spring);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+            <path d="M2 2l7.586 7.586"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Signature Studio</span>
+          <span class="brand-sub">Gmail &amp; iOS Mail Ready</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="pill-btn" id="btnTheme" title="Theme: System" aria-label="Toggle theme (System, Dark, Light)">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span class="btn-label-desktop" id="themeLabel">System</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span>DUAL-MODE CONTRAST GUARDRAIL</span>
+      </div>
+      <h1 class="hero-title">
+        Craft a crisp email signature <span class="hero-title-muted">in seconds.</span>
+      </h1>
+      <p class="hero-desc">
+        Fill in your name and any optional details. Empty fields automatically promote remaining details so there are never awkward gaps—tuned for both Light and Dark inboxes.
+      </p>
+    </section>
+
+    <div class="workspace-grid" id="workspaceGrid">
+      <!-- Left Card: Builder Form -->
+      <section class="glass-card specular-card sticky-panel" aria-label="Signature details">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Your Details</h2>
+            <div class="card-subtitle">Only Name is required to generate</div>
+          </div>
+        </div>
+
+        <form id="sigForm" novalidate>
+          <div class="field-stack">
+            <!-- 1. Name (Mandatory) -->
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="inputName">Name</label>
+                <span class="badge-req">Required</span>
+              </div>
+              <div class="input-wrap">
+                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input class="field-input" id="inputName" type="text" placeholder="e.g. Victor Von Doom" autocomplete="name" required>
+              </div>
+            </div>
+
+            <!-- 2. Position (Optional) -->
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="inputPosition">Position</label>
+                <span class="badge-opt">Optional</span>
+              </div>
+              <div class="input-wrap">
+                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                <input class="field-input" id="inputPosition" type="text" placeholder="e.g. Head of Product" autocomplete="organization-title">
+              </div>
+            </div>
+
+            <!-- 3. Company Name (Optional) -->
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="inputCompany">Company Name</label>
+                <span class="badge-opt">Optional</span>
+              </div>
+              <div class="input-wrap">
+                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                <input class="field-input" id="inputCompany" type="text" placeholder="e.g. Latveria Labs" autocomplete="organization">
+              </div>
+            </div>
+
+            <!-- 4. Phone (Optional) -->
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="inputPhone">Phone</label>
+                <span class="badge-opt">Optional</span>
+              </div>
+              <div class="input-wrap">
+                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <input class="field-input" id="inputPhone" type="tel" placeholder="e.g. +1 (555) 234-5678" autocomplete="tel">
+              </div>
+            </div>
+
+            <!-- 5. Website (Optional) -->
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="inputWebsite">Website</label>
+                <span class="badge-opt">Optional · Bolded</span>
+              </div>
+              <div class="input-wrap">
+                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <input class="field-input" id="inputWebsite" type="url" placeholder="e.g. latverialabs.com" autocomplete="url">
+              </div>
+            </div>
+          </div>
+
+          <!-- Name Gradient Color Picker -->
+          <div class="color-section">
+            <div class="color-header">
+              <span class="field-label">Name Gradient Accent</span>
+              <span class="color-hex-pill" id="colorHexReadout">#059669</span>
+            </div>
+
+            <div class="swatch-row" id="swatchRow">
+              <button type="button" class="swatch-btn active" data-color="#059669" title="Dr. Doom Emerald (Default)" style="background: linear-gradient(135deg, #10B981, #059669);" aria-label="Dr. Doom Emerald"></button>
+              <button type="button" class="swatch-btn" data-color="#0D9488" title="Ocean Teal" style="background: linear-gradient(135deg, #2DD4BF, #0D9488);" aria-label="Ocean Teal"></button>
+              <button type="button" class="swatch-btn" data-color="#2563EB" title="Cobalt Blue" style="background: linear-gradient(135deg, #60A5FA, #2563EB);" aria-label="Cobalt Blue"></button>
+              <button type="button" class="swatch-btn" data-color="#4F46E5" title="Royal Indigo" style="background: linear-gradient(135deg, #818CF8, #4F46E5);" aria-label="Royal Indigo"></button>
+              <button type="button" class="swatch-btn" data-color="#7C3AED" title="Amethyst Violet" style="background: linear-gradient(135deg, #A78BFA, #7C3AED);" aria-label="Amethyst Violet"></button>
+              <button type="button" class="swatch-btn" data-color="#E11D48" title="Crimson Rose" style="background: linear-gradient(135deg, #FB7185, #E11D48);" aria-label="Crimson Rose"></button>
+              <button type="button" class="swatch-btn" data-color="#D97706" title="Amber Gold" style="background: linear-gradient(135deg, #FBBF24, #D97706);" aria-label="Amber Gold"></button>
+
+              <label class="wheel-label" title="Pick custom color">
+                <input type="color" class="wheel-input" id="colorWheel" value="#059669" aria-label="Custom color picker">
+                <span>Custom</span>
+              </label>
+            </div>
+
+            <div class="guardrail-note" id="guardrailNote">
+              <span class="guardrail-dot" aria-hidden="true"></span>
+              <span id="guardrailText">Dr. Doom Emerald gradient · Tuned for Light &amp; Dark inboxes</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="btnGenerate" disabled>
+            <span>Generate Signature</span>
+            <svg class="btn-icon-nudge" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+      </section>
+
+      <!-- Right Card: Signature Preview Window (Appears only after generation) -->
+      <section class="glass-card specular-card preview-window" id="previewWindow" aria-live="polite" aria-label="Generated signature preview">
+        <div class="preview-toolbar">
+          <div>
+            <h2 class="card-title">Signature Preview</h2>
+            <div class="card-subtitle">Test how your signature reads in both inbox modes</div>
+          </div>
+
+          <div class="mode-switch" role="group" aria-label="Preview inbox theme">
+            <button type="button" class="mode-btn active" data-inbox-mode="light" id="btnInboxLight">Light Inbox</button>
+            <button type="button" class="mode-btn" data-inbox-mode="dark" id="btnInboxDark">Dark Inbox</button>
+          </div>
+        </div>
+
+        <div class="email-canvas" id="emailCanvas" data-inbox="light">
+          <div class="email-chrome">
+            <div class="email-dots" aria-hidden="true">
+              <span class="email-dot"></span>
+              <span class="email-dot"></span>
+              <span class="email-dot"></span>
+            </div>
+            <span class="email-chrome-label" id="inboxChromeLabel">GMAIL / IOS MAIL · LIGHT</span>
+          </div>
+
+          <div class="email-body-sim">
+            <div class="email-placeholder-lines" aria-hidden="true">
+              <div class="email-placeholder-line" style="width: 78%;"></div>
+              <div class="email-placeholder-line" style="width: 54%;"></div>
+            </div>
+
+            <div class="sig-mount" id="sigMount"></div>
+          </div>
+        </div>
+
+        <div class="hierarchy-pills" id="hierarchyPills"></div>
+
+        <div class="preview-actions">
+          <button type="button" class="copy-btn" id="btnCopy">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copyBtnText">Copy Signature</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toastText">Signature copied!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. System-Default Theme Engine (System -> Dark -> Light)
+    // =========================================================================
+    const THEME_MODES = ['system', 'dark', 'light'];
+    const sysMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+    let themeMode = 'system';
+    try {
+      const saved = localStorage.getItem('sig_studio_theme');
+      if (THEME_MODES.includes(saved)) themeMode = saved;
+    } catch (_) {}
+
+    const THEME_ICONS = {
+      system: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+      dark: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+      light: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+    };
+
+    function applyTheme(mode) {
+      themeMode = mode;
+      const resolved = mode === 'system' ? (sysMedia && sysMedia.matches ? 'light' : 'dark') : mode;
+      document.documentElement.setAttribute('data-theme', resolved);
+      const bgHex = resolved === 'light' ? '#F3F7F5' : '#060A08';
+      document.documentElement.style.backgroundColor = bgHex;
+      const metaTheme = document.getElementById('metaThemeColor');
+      if (metaTheme) metaTheme.setAttribute('content', bgHex);
+
+      const btn = document.getElementById('btnTheme');
+      const iconEl = document.getElementById('themeIcon');
+      const labelEl = document.getElementById('themeLabel');
+      const pretty = mode.charAt(0).toUpperCase() + mode.slice(1);
+      if (iconEl) iconEl.innerHTML = THEME_ICONS[mode];
+      if (labelEl) labelEl.textContent = pretty;
+      if (btn) {
+        btn.title = 'Theme: ' + pretty;
+        btn.setAttribute('aria-label', 'Theme: ' + pretty + '. Click to switch.');
+      }
+      try { localStorage.setItem('sig_studio_theme', mode); } catch (_) {}
+    }
+
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const next = THEME_MODES[(THEME_MODES.indexOf(themeMode) + 1) % THEME_MODES.length];
+      applyTheme(next);
+    });
+
+    if (sysMedia && sysMedia.addEventListener) {
+      sysMedia.addEventListener('change', () => {
+        if (themeMode === 'system') applyTheme('system');
+      });
+    }
+    applyTheme(themeMode);
+
+    // =========================================================================
+    // 2. Specular Pointer Tracking on Glass Cards
+    // =========================================================================
+    document.querySelectorAll('.specular-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+      });
+    });
+
+    // =========================================================================
+    // 3. Dual-Mode Contrast Guardrail & Gradient Generator
+    // =========================================================================
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean.length === 3
+        ? clean.split('').map(c => c + c).join('')
+        : clean, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0;
+      const l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h *= 60;
+      }
+      return { h, s: s * 100, l: l * 100 };
+    }
+
+    function hslToHex(h, s, l) {
+      h = ((h % 360) + 360) % 360;
+      s = Math.max(0, Math.min(100, s)) / 100;
+      l = Math.max(0, Math.min(100, l)) / 100;
+      const a = s * Math.min(l, 1 - l);
+      const f = (n) => {
+        const k = (n + h / 30) % 12;
+        const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+        return Math.round(255 * color).toString(16).padStart(2, '0');
+      };
+      return '#' + f(0) + f(8) + f(4);
+    }
+
+    /**
+     * Normalizes any chosen base color into a 3-stop gradient + solid fallback
+     * that remains legible on BOTH white (#FFFFFF) and dark (#141416) email backgrounds.
+     */
+    function buildSafeGradient(baseHex) {
+      const normalized = baseHex.toUpperCase();
+      if (normalized === '#059669') {
+        // Canonical Dr. Doom Emerald gradient tuned for dual-mode email readability
+        return {
+          stop1: '#10B981',
+          stop2: '#059669',
+          stop3: '#0D9488',
+          fallback: '#059669',
+          adjusted: false,
+          isDefault: true
+        };
+      }
+
+      const { r, g, b } = hexToRgb(normalized);
+      const hsl = rgbToHsl(r, g, b);
+
+      // Yellow / lime / bright cyan hues have high perceived luminance, so keep L slightly lower
+      const isHighLumHue = hsl.h >= 42 && hsl.h <= 175;
+      const minL = isHighLumHue ? 34 : 38;
+      const maxL = isHighLumHue ? 44 : 52;
+
+      const clampedL = Math.max(minL, Math.min(maxL, hsl.l));
+      const clampedS = hsl.s < 12 ? hsl.s : Math.max(52, Math.min(90, hsl.s));
+      const adjusted = Math.abs(clampedL - hsl.l) > 2;
+
+      const stop1 = hslToHex(hsl.h - 6, clampedS, Math.min(maxL + 7, clampedL + 8));
+      const stop2 = hslToHex(hsl.h, clampedS, clampedL);
+      const stop3 = hslToHex(hsl.h + 10, Math.min(95, clampedS + 4), Math.max(minL - 6, clampedL - 7));
+
+      return {
+        stop1,
+        stop2,
+        stop3,
+        fallback: stop2,
+        adjusted,
+        isDefault: false
+      };
+    }
+
+    // =========================================================================
+    // 4. Signature HTML Builder with Promote / Demote Logic
+    // =========================================================================
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatWebsite(raw) {
+      const trimmed = raw.trim();
+      if (!trimmed) return null;
+      const href = /^https?:\/\//i.test(trimmed) ? trimmed : 'https://' + trimmed;
+      const display = trimmed.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/+$/, '');
+      return { href, display: display || trimmed };
+    }
+
+    function buildSignatureData() {
+      const name = document.getElementById('inputName').value.trim();
+      const position = document.getElementById('inputPosition').value.trim();
+      const company = document.getElementById('inputCompany').value.trim();
+      const phone = document.getElementById('inputPhone').value.trim();
+      const website = formatWebsite(document.getElementById('inputWebsite').value);
+      const grad = buildSafeGradient(selectedColor);
+
+      const fontStack = "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+      const bodyStack = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+
+      const rows = [];
+
+      // Row 1: Name (Mandatory, heaviest weight, only colored/gradient element)
+      rows.push(
+        `<tr>` +
+          `<td style="padding:0 0 ${position || company || phone || website ? '4px' : '0'};">` +
+            `<span style="font-family:${fontStack};font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-0.025em;color:${grad.fallback};background:linear-gradient(135deg, ${grad.stop1} 0%, ${grad.stop2} 52%, ${grad.stop3} 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:inline-block;">${escapeHtml(name)}</span>` +
+          `</td>` +
+        `</tr>`
+      );
+
+      // Row 2: Position & Company (Promotes/demotes cleanly; omitted if both empty)
+      const hasSubtitle = Boolean(position || company);
+      const hasContact = Boolean(phone || website);
+
+      if (hasSubtitle) {
+        const subtitleParts = [];
+        if (position) {
+          subtitleParts.push(
+            `<span class="sig-neutral-primary" style="font-family:${bodyStack};font-size:13.5px;font-weight:500;color:#27272A;">${escapeHtml(position)}</span>`
+          );
+        }
+        if (company) {
+          subtitleParts.push(
+            `<span class="sig-neutral-secondary" style="font-family:${bodyStack};font-size:13.5px;font-weight:400;color:#52525B;">${escapeHtml(company)}</span>`
+          );
+        }
+        const sep = `<span class="sig-neutral-secondary" style="color:#A1A1AA;padding:0 6px;">&middot;</span>`;
+        rows.push(
+          `<tr>` +
+            `<td style="padding:0 0 ${hasContact ? '6px' : '0'};line-height:1.4;">` +
+              subtitleParts.join(sep) +
+            `</td>` +
+          `</tr>`
+        );
+      }
+
+      // Row 3: Phone & Website (Website emphasized with font-weight: 600, no color/gradient)
+      if (hasContact) {
+        const contactParts = [];
+        if (phone) {
+          const telHref = 'tel:' + phone.replace(/[^+\d]/g, '');
+          contactParts.push(
+            `<a href="${escapeHtml(telHref)}" class="sig-neutral-secondary" style="font-family:${bodyStack};font-size:13px;font-weight:400;color:#52525B;text-decoration:none;">${escapeHtml(phone)}</a>`
+          );
+        }
+        if (website) {
+          contactParts.push(
+            `<a href="${escapeHtml(website.href)}" target="_blank" rel="noopener noreferrer" class="sig-neutral-primary" style="font-family:${fontStack};font-size:13.5px;font-weight:600;color:#18181B;text-decoration:none;letter-spacing:-0.01em;">${escapeHtml(website.display)}</a>`
+          );
+        }
+        const sep = `<span class="sig-neutral-secondary" style="color:#A1A1AA;padding:0 7px;">&middot;</span>`;
+        rows.push(
+          `<tr>` +
+            `<td style="padding:0;line-height:1.45;">` +
+              contactParts.join(sep) +
+            `</td>` +
+          `</tr>`
+        );
+      }
+
+      const html = `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0;padding:0;background:transparent;"><tbody>${rows.join('')}</tbody></table>`;
+
+      // Plain text fallback for clipboard
+      const plainLines = [name];
+      if (hasSubtitle) plainLines.push([position, company].filter(Boolean).join(' · '));
+      if (hasContact) plainLines.push([phone, website ? website.display : ''].filter(Boolean).join(' · '));
+      const plain = plainLines.join('\n');
+
+      return { html, plain, hasSubtitle, hasContact, position, company, phone, website };
+    }
+
+    // =========================================================================
+    // 5. UI State & Interactions
+    // =========================================================================
+    let selectedColor = '#059669';
+    let hasGenerated = false;
+    let lastSignature = null;
+
+    const inputName = document.getElementById('inputName');
+    const btnGenerate = document.getElementById('btnGenerate');
+    const previewWindow = document.getElementById('previewWindow');
+    const workspaceGrid = document.getElementById('workspaceGrid');
+    const sigMount = document.getElementById('sigMount');
+    const hierarchyPills = document.getElementById('hierarchyPills');
+    const colorWheel = document.getElementById('colorWheel');
+    const colorHexReadout = document.getElementById('colorHexReadout');
+    const guardrailText = document.getElementById('guardrailText');
+
+    function updateGenerateButtonState() {
+      const hasName = inputName.value.trim().length > 0;
+      btnGenerate.disabled = !hasName;
+    }
+
+    function setSelectedColor(hex) {
+      selectedColor = hex.toUpperCase();
+      colorWheel.value = selectedColor;
+      colorHexReadout.textContent = selectedColor;
+
+      document.querySelectorAll('.swatch-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.color.toUpperCase() === selectedColor);
+      });
+
+      const grad = buildSafeGradient(selectedColor);
+      if (grad.isDefault) {
+        guardrailText.textContent = 'Dr. Doom Emerald gradient · Tuned for Light & Dark inboxes';
+      } else if (grad.adjusted) {
+        guardrailText.textContent = 'Contrast guardrail active · Auto-balanced for Light & Dark inboxes';
+      } else {
+        guardrailText.textContent = 'Custom gradient · Verified for Light & Dark inboxes';
+      }
+
+      if (hasGenerated && inputName.value.trim().length > 0) {
+        renderPreview();
+      }
+    }
+
+    document.querySelectorAll('.swatch-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setSelectedColor(btn.dataset.color));
+    });
+
+    colorWheel.addEventListener('input', (e) => {
+      setSelectedColor(e.target.value);
+    });
+
+    function renderPreview() {
+      lastSignature = buildSignatureData();
+      sigMount.innerHTML = lastSignature.html;
+
+      // Show active promote/demote hierarchy summary
+      const pills = ['Name (800 · Gradient)'];
+      if (lastSignature.position && lastSignature.company) {
+        pills.push('Position + Company (Row 2)');
+      } else if (lastSignature.position || lastSignature.company) {
+        pills.push((lastSignature.position ? 'Position' : 'Company') + ' (Promoted to Row 2)');
+      }
+      if (lastSignature.phone) {
+        pills.push('Phone (' + (lastSignature.hasSubtitle ? 'Row 3' : 'Promoted to Row 2') + ')');
+      }
+      if (lastSignature.website) {
+        pills.push('Website (600 · ' + (lastSignature.hasSubtitle ? 'Row 3' : 'Promoted to Row 2') + ')');
+      }
+      hierarchyPills.innerHTML = pills
+        .map(p => `<span class="hierarchy-pill">${escapeHtml(p)}</span>`)
+        .join('');
+    }
+
+    document.getElementById('sigForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (inputName.value.trim().length === 0) return;
+
+      hasGenerated = true;
+      renderPreview();
+      workspaceGrid.classList.add('has-preview');
+      previewWindow.classList.add('is-visible');
+
+      if (window.innerWidth < 1024) {
+        previewWindow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+
+    // Live-update once generated if user tweaks any field
+    ['inputName', 'inputPosition', 'inputCompany', 'inputPhone', 'inputWebsite'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => {
+        updateGenerateButtonState();
+        if (hasGenerated && inputName.value.trim().length > 0) {
+          renderPreview();
+        }
+      });
+    });
+
+    // Light / Dark Inbox Preview Toggle
+    const emailCanvas = document.getElementById('emailCanvas');
+    const inboxChromeLabel = document.getElementById('inboxChromeLabel');
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.inboxMode;
+        emailCanvas.setAttribute('data-inbox', mode);
+        inboxChromeLabel.textContent = mode === 'dark'
+          ? 'GMAIL / IOS MAIL · DARK'
+          : 'GMAIL / IOS MAIL · LIGHT';
+        document.querySelectorAll('.mode-btn').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+      });
+    });
+
+    // =========================================================================
+    // 6. Bulletproof Rich-HTML Copy (Gmail Web & iOS Mail)
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function legacyRichCopy(html) {
+      const container = document.createElement('div');
+      container.style.position = 'fixed';
+      container.style.left = '-9999px';
+      container.style.top = '0';
+      container.style.opacity = '0';
+      container.setAttribute('contenteditable', 'true');
+      container.innerHTML = html;
+      document.body.appendChild(container);
+
+      const range = document.createRange();
+      range.selectNodeContents(container);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (_) {
+        ok = false;
+      }
+
+      selection.removeAllRanges();
+      document.body.removeChild(container);
+      return ok;
+    }
+
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      if (!lastSignature) return;
+
+      let copied = false;
+      if (navigator.clipboard && window.ClipboardItem) {
+        try {
+          const item = new ClipboardItem({
+            'text/html': new Blob([lastSignature.html], { type: 'text/html' }),
+            'text/plain': new Blob([lastSignature.plain], { type: 'text/plain' })
+          });
+          await navigator.clipboard.write([item]);
+          copied = true;
+        } catch (_) {
+          copied = legacyRichCopy(lastSignature.html);
+        }
+      } else {
+        copied = legacyRichCopy(lastSignature.html);
+      }
+
+      if (copied) {
+        const btn = document.getElementById('btnCopy');
+        const label = document.getElementById('copyBtnText');
+        btn.classList.add('copied');
+        label.textContent = 'Copied! Ready to Paste';
+        showToast('Signature copied — paste into Gmail or iOS Mail');
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          label.textContent = 'Copy Signature';
+        }, 2400);
+      } else {
+        showToast('Copy blocked by browser — try selecting the preview directly');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -6,6 +6,22 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#060A08" id="metaThemeColor">
+  <script>
+    (function () {
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('sig_studio_theme');
+        if (saved === 'system' || saved === 'dark' || saved === 'light') mode = saved;
+      } catch (_) {}
+      var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var resolved = mode === 'system' ? (isLight ? 'light' : 'dark') : mode;
+      var bgHex = resolved === 'light' ? '#F3F7F5' : '#060A08';
+      document.documentElement.setAttribute('data-theme', resolved);
+      document.documentElement.style.backgroundColor = bgHex;
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', bgHex);
+    })();
+  </script>
   <title>Signature Studio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,6 +120,7 @@
     html, body {
       margin: 0;
       padding: 0;
+      min-height: 100%;
       min-height: 100dvh;
       overflow-x: clip;
       background-color: var(--bg-base);

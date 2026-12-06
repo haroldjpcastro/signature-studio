@@ -595,12 +595,14 @@
     }
 
     .wheel-label {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       height: 36px;
       margin-left: 4px;
-      padding: 0 12px 0 7px;
+      padding: 0 12px 0 9px;
       border-radius: 999px;
       background: var(--bg-subcard);
       border: 1px solid var(--glass-border);
@@ -614,7 +616,7 @@
     @media (max-width: 1024px), (hover: none) {
       .wheel-label {
         height: 44px;
-        padding: 0 14px 0 10px;
+        padding: 0 14px 0 11px;
       }
     }
 
@@ -623,25 +625,26 @@
       color: var(--text-main);
     }
 
+    .wheel-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: #059669;
+      border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+      flex-shrink: 0;
+    }
+
     .wheel-input {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
       border: none;
-      border-radius: 999px;
-      background: none;
       padding: 0;
+      margin: 0;
       cursor: pointer;
-    }
-
-    .wheel-input::-webkit-color-swatch-wrapper {
-      padding: 0;
-    }
-
-    .wheel-input::-webkit-color-swatch {
-      border: 1px solid rgba(255,255,255,0.3);
-      border-radius: 999px;
     }
 
     .guardrail-note {
@@ -1061,6 +1064,7 @@
               <button type="button" class="swatch-btn" data-color="#D97706" title="Amber Gold" style="--swatch-bg: linear-gradient(135deg, #FBBF24, #D97706);" aria-label="Amber Gold"></button>
 
               <label class="wheel-label" title="Pick custom color">
+                <span class="wheel-dot" id="wheelDot" aria-hidden="true"></span>
                 <input type="color" class="wheel-input" id="colorWheel" value="#059669" aria-label="Custom color picker">
                 <span>Custom</span>
               </label>
@@ -1411,6 +1415,8 @@
     function setSelectedColor(hex) {
       selectedColor = hex.toUpperCase();
       colorWheel.value = selectedColor;
+      const wheelDot = document.getElementById('wheelDot');
+      if (wheelDot) wheelDot.style.backgroundColor = selectedColor;
       colorHexReadout.textContent = selectedColor;
 
       document.querySelectorAll('.swatch-btn').forEach((btn) => {

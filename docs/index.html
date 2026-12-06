@@ -160,10 +160,17 @@
       top: 0;
       z-index: 40;
       padding-top: env(safe-area-inset-top, 0px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .topbar-glass {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
       background: var(--bg-topbar);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--glass-border);
     }
 
     .topbar-inner {
@@ -261,7 +268,14 @@
         display: none;
       }
       .pill-btn {
-        padding: 0 10px;
+        padding: 0 12px;
+      }
+    }
+
+    @media (max-width: 1024px), (hover: none) {
+      .pill-btn {
+        min-height: 44px;
+        min-width: 44px;
       }
     }
 
@@ -492,7 +506,7 @@
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
 
-    @media (max-width: 767px) {
+    @media (max-width: 1024px), (hover: none) {
       .field-input {
         font-size: 16px;
       }
@@ -542,28 +556,41 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 2px;
     }
 
     .swatch-btn {
+      width: 44px;
+      height: 44px;
+      padding: 8px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      transition: transform 0.22s var(--ease-spring);
+    }
+
+    .swatch-btn::before {
+      content: "";
       width: 28px;
       height: 28px;
       border-radius: 999px;
-      border: 2px solid transparent;
-      padding: 0;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.22s var(--ease-spring), box-shadow 0.2s ease;
+      background: var(--swatch-bg);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 2px 6px rgba(0,0,0,0.28);
+      border: 2px solid transparent;
+      transition: transform 0.22s var(--ease-spring), box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .swatch-btn:hover {
+    .swatch-btn:hover::before {
       transform: scale(1.1);
     }
 
-    .swatch-btn.active {
+    .swatch-btn.active::before {
       border-color: var(--text-main);
-      transform: scale(1.12);
+      transform: scale(1.1);
       box-shadow: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--emerald-bright);
     }
 
@@ -571,16 +598,24 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 28px;
-      padding: 0 10px 0 5px;
+      height: 36px;
+      margin-left: 4px;
+      padding: 0 12px 0 7px;
       border-radius: 999px;
       background: var(--bg-subcard);
       border: 1px solid var(--glass-border);
       cursor: pointer;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--text-muted);
       transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    @media (max-width: 1024px), (hover: none) {
+      .wheel-label {
+        height: 44px;
+        padding: 0 14px 0 10px;
+      }
     }
 
     .wheel-label:hover {
@@ -898,6 +933,7 @@
   <div class="ambient-backdrop" aria-hidden="true"></div>
 
   <header class="topbar">
+    <div class="topbar-glass" aria-hidden="true"></div>
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
@@ -1016,13 +1052,13 @@
             </div>
 
             <div class="swatch-row" id="swatchRow">
-              <button type="button" class="swatch-btn active" data-color="#059669" title="Dr. Doom Emerald (Default)" style="background: linear-gradient(135deg, #10B981, #059669);" aria-label="Dr. Doom Emerald"></button>
-              <button type="button" class="swatch-btn" data-color="#0D9488" title="Ocean Teal" style="background: linear-gradient(135deg, #2DD4BF, #0D9488);" aria-label="Ocean Teal"></button>
-              <button type="button" class="swatch-btn" data-color="#2563EB" title="Cobalt Blue" style="background: linear-gradient(135deg, #60A5FA, #2563EB);" aria-label="Cobalt Blue"></button>
-              <button type="button" class="swatch-btn" data-color="#4F46E5" title="Royal Indigo" style="background: linear-gradient(135deg, #818CF8, #4F46E5);" aria-label="Royal Indigo"></button>
-              <button type="button" class="swatch-btn" data-color="#7C3AED" title="Amethyst Violet" style="background: linear-gradient(135deg, #A78BFA, #7C3AED);" aria-label="Amethyst Violet"></button>
-              <button type="button" class="swatch-btn" data-color="#E11D48" title="Crimson Rose" style="background: linear-gradient(135deg, #FB7185, #E11D48);" aria-label="Crimson Rose"></button>
-              <button type="button" class="swatch-btn" data-color="#D97706" title="Amber Gold" style="background: linear-gradient(135deg, #FBBF24, #D97706);" aria-label="Amber Gold"></button>
+              <button type="button" class="swatch-btn active" data-color="#059669" title="Dr. Doom Emerald (Default)" style="--swatch-bg: linear-gradient(135deg, #10B981, #059669);" aria-label="Dr. Doom Emerald"></button>
+              <button type="button" class="swatch-btn" data-color="#0D9488" title="Ocean Teal" style="--swatch-bg: linear-gradient(135deg, #2DD4BF, #0D9488);" aria-label="Ocean Teal"></button>
+              <button type="button" class="swatch-btn" data-color="#2563EB" title="Cobalt Blue" style="--swatch-bg: linear-gradient(135deg, #60A5FA, #2563EB);" aria-label="Cobalt Blue"></button>
+              <button type="button" class="swatch-btn" data-color="#4F46E5" title="Royal Indigo" style="--swatch-bg: linear-gradient(135deg, #818CF8, #4F46E5);" aria-label="Royal Indigo"></button>
+              <button type="button" class="swatch-btn" data-color="#7C3AED" title="Amethyst Violet" style="--swatch-bg: linear-gradient(135deg, #A78BFA, #7C3AED);" aria-label="Amethyst Violet"></button>
+              <button type="button" class="swatch-btn" data-color="#E11D48" title="Crimson Rose" style="--swatch-bg: linear-gradient(135deg, #FB7185, #E11D48);" aria-label="Crimson Rose"></button>
+              <button type="button" class="swatch-btn" data-color="#D97706" title="Amber Gold" style="--swatch-bg: linear-gradient(135deg, #FBBF24, #D97706);" aria-label="Amber Gold"></button>
 
               <label class="wheel-label" title="Pick custom color">
                 <input type="color" class="wheel-input" id="colorWheel" value="#059669" aria-label="Custom color picker">
